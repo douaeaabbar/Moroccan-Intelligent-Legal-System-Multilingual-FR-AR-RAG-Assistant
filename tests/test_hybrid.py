@@ -1,6 +1,7 @@
 """Tests for src/legal_rag/hybrid.py (SPEC-hybrid AC1-AC4). No model download needed."""
 
 import pickle
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -72,3 +73,35 @@ def test_hybrid_search_respects_filter_limit_and_format(metadata):
     ids = [r["id"] for r in results]
     assert len(ids) == len(set(ids))
     assert all("score" in r for r in results)
+
+
+# AC5 — the evaluation runs end to end with hybrid search
+def test_evaluate_with_hybrid_search(metadata):
+    import faiss
+
+    from legal_rag.evaluation import evaluate
+
+    index = faiss.read_index(str(ROOT / "vector_db" / "faiss_index.bin"))
+    embeddings = np.load(ROOT / "vector_db" / "embeddings.npy")
+    search = partial(hybrid.hybrid_search, bm25=hybrid.build_bm25(metadata))
+    queries = [
+        {
+            "question": "salaire minimum",
+            "lang": "fr",
+            "category": "social",
+            "expected_ids": {13},
+        },
+        {
+            "question": "محاكمة عادلة",
+            "lang": "ar",
+            "category": "penal",
+            "expected_ids": {44},
+        },
+    ]
+
+    report = evaluate(
+        queries, index, metadata, FakeEmbedder(embeddings[0]), search=search
+    )
+
+    assert report["overall"]["n"] == 2
+    assert report["fr"]["recall@1"] == 1.0  # BM25 alone finds article 13
