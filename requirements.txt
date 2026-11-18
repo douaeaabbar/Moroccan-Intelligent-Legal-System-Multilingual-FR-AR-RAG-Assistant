@@ -25,6 +25,9 @@ transformers>=4.30.0
 faiss-cpu>=1.7.4
 # Alternative : chromadb>=0.4.0
 
+# Recherche par mots-clés (recherche hybride BM25 + FAISS)
+rank-bm25>=0.2.2
+
 # LLM / Agent IA
 anthropic>=0.34.0
 langchain>=0.1.0
