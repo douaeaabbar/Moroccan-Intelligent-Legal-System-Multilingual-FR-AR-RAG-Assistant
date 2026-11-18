@@ -13,6 +13,9 @@ Reciprocal Rank Fusion, and keep it in the app only if it beats the baseline.
 - R4 `rank-bm25` added to `requirements.txt`; tests need no model download; `pytest`/`ruff` green.
 - R5 Decision rule, fixed before measuring: the app uses hybrid search only if overall Recall@1
   > 0.765 AND overall MRR >= 0.829 AND Arabic Recall@1 >= 0.667 (baseline values).
+- R6 One corrective attempt: BM25 ignores the NLTK French + Arabic stopwords, copied unchanged
+  into `src/legal_rag/stopwords.py` (no word chosen from our questions). Result written to
+  `eval/results/hybrid_stopwords.json`. The R5 rule does not change.
 
 ## Acceptance criteria
 - AC1 Given "L'arbitrage, au Maroc !", When tokenized, Then ["arbitrage", "au", "maroc"];
@@ -27,7 +30,10 @@ Reciprocal Rank Fusion, and keep it in the app only if it beats the baseline.
 - AC6 Given both reports, Then the R5 rule decides whether the app switches; decision recorded
   in `docs/decisions/003-hybrid-search.md` with the before/after table.
 - AC7 Given the repo, When `pytest -q`, `ruff check .`, `ruff format --check .` run, Then all pass.
+- AC8 Given "de la sanction et un vol", When `keyword_tokens` runs, Then ["sanction", "vol"];
+  Given "عقوبة السرقة في", Then ["عقوبة", "السرقة"].
 
 ## Out of scope
-- Reranker, query translation (AR → FR), stemming or stopword tuning, new articles.
+- Reranker, query translation (AR → FR), stemming, editing the stopword lists, new articles.
+- Any further fix if R6 fails R5: the app stays on semantic search.
 - Tuning RRF k or weights on the evaluation set (34 questions: risk of overfitting).
