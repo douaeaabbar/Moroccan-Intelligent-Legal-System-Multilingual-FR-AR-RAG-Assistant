@@ -6,6 +6,7 @@ from typing import Any
 from rank_bm25 import BM25Okapi
 
 from legal_rag.rag import semantic_search
+from legal_rag.stopwords import STOPWORDS
 
 RRF_K = 60  # standard value from the RRF paper (Cormack, Clarke & Büttcher, 2009)
 CANDIDATES = 20  # how many results each method proposes before fusion
@@ -18,10 +19,16 @@ def tokenize(text: str) -> list[str]:
     return [w for w in _WORD.findall(text.lower()) if len(w) > 1]
 
 
+def keyword_tokens(text: str) -> list[str]:
+    """Tokens used by BM25: tokenize(text) without French and Arabic stopwords."""
+    return [w for w in tokenize(text) if w not in STOPWORDS]
+
+
 def build_bm25(metadata: list[dict]) -> BM25Okapi:
     """BM25 index over each article's title + text, in the same order as metadata."""
     corpus = [
-        tokenize(f"{a.get('title', '')} {a.get('article_text', '')}") for a in metadata
+        keyword_tokens(f"{a.get('title', '')} {a.get('article_text', '')}")
+        for a in metadata
     ]
     return BM25Okapi(corpus)
 
@@ -30,7 +37,7 @@ def keyword_search(
     query: str, bm25: BM25Okapi, metadata: list[dict], top_k: int
 ) -> list[int]:
     """Ids of the top_k articles sharing words with the query (empty if none)."""
-    scores = bm25.get_scores(tokenize(query))
+    scores = bm25.get_scores(keyword_tokens(query))
     ranked = sorted(range(len(metadata)), key=lambda i: scores[i], reverse=True)
     return [metadata[i]["id"] for i in ranked[:top_k] if scores[i] > 0]
 

@@ -105,3 +105,14 @@ def test_evaluate_with_hybrid_search(metadata):
 
     assert report["overall"]["n"] == 2
     assert report["fr"]["recall@1"] == 1.0  # BM25 alone finds article 13
+
+
+# AC8 — BM25 ignores French and Arabic stopwords
+def test_keyword_tokens_remove_stopwords():
+    assert hybrid.keyword_tokens("de la sanction et un vol") == ["sanction", "vol"]
+    assert hybrid.keyword_tokens("عقوبة السرقة في") == ["عقوبة", "السرقة"]
+
+
+def test_keyword_search_empty_when_query_has_only_stopwords(metadata):
+    bm25 = hybrid.build_bm25(metadata)
+    assert hybrid.keyword_search("de la et un", bm25, metadata, top_k=5) == []
