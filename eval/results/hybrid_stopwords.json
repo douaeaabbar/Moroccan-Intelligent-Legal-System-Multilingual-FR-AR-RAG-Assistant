@@ -1,0 +1,719 @@
+{
+  "overall": {
+    "n": 34,
+    "recall@1": 0.6176470588235294,
+    "recall@3": 0.7941176470588235,
+    "recall@5": 0.8823529411764706,
+    "mrr": 0.7102941176470587,
+    "ndcg@5": 0.7500110440276743,
+    "category_recall@1": 0.9117647058823529
+  },
+  "ar": {
+    "n": 9,
+    "recall@1": 0.6666666666666666,
+    "recall@3": 0.8888888888888888,
+    "recall@5": 0.8888888888888888,
+    "mrr": 0.7407407407407408,
+    "ndcg@5": 0.7856268576617023,
+    "category_recall@1": 0.8888888888888888
+  },
+  "fr": {
+    "n": 25,
+    "recall@1": 0.6,
+    "recall@3": 0.76,
+    "recall@5": 0.88,
+    "mrr": 0.6993333333333334,
+    "ndcg@5": 0.7371893511194242,
+    "category_recall@1": 0.92
+  },
+  "details": [
+    {
+      "question": "Mon patron peut-il me renvoyer parce que je suis enceinte ?",
+      "lang": "fr",
+      "expected_ids": [
+        35
+      ],
+      "returned_ids": [
+        35,
+        14,
+        32,
+        12,
+        11
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Combien de jours de vacances payées ai-je droit par an ?",
+      "lang": "fr",
+      "expected_ids": [
+        12
+      ],
+      "returned_ids": [
+        12,
+        38,
+        7,
+        15,
+        13
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "On m'a refusé un poste à cause de mon origine, est-ce légal ?",
+      "lang": "fr",
+      "expected_ids": [
+        11
+      ],
+      "returned_ids": [
+        13,
+        11,
+        6,
+        15,
+        39
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Après une condamnation pénale, mon employeur peut-il me licencier sans indemnités ?",
+      "lang": "fr",
+      "expected_ids": [
+        15
+      ],
+      "returned_ids": [
+        14,
+        35,
+        13,
+        12,
+        10
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0,
+      "ndcg@5": 0.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Qui fixe le salaire minimum au Maroc ?",
+      "lang": "fr",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        32,
+        28,
+        13,
+        33,
+        26
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "category_recall@1": 0.0
+    },
+    {
+      "question": "Comment peut-on mettre fin à un contrat de travail à durée indéterminée ?",
+      "lang": "fr",
+      "expected_ids": [
+        14
+      ],
+      "returned_ids": [
+        14,
+        12,
+        9,
+        4,
+        15
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Mon voisin a abîmé ma voiture, doit-il payer les réparations ?",
+      "lang": "fr",
+      "expected_ids": [
+        2,
+        3
+      ],
+      "returned_ids": [
+        2,
+        8,
+        3,
+        37,
+        15
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "J'ai signé un contrat parce qu'on m'a menti, est-il valable ?",
+      "lang": "fr",
+      "expected_ids": [
+        5
+      ],
+      "returned_ids": [
+        5,
+        14,
+        9,
+        8,
+        15
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "J'ai acheté un terrain, à partir de quand en suis-je propriétaire ?",
+      "lang": "fr",
+      "expected_ids": [
+        7
+      ],
+      "returned_ids": [
+        7,
+        5,
+        21,
+        32,
+        3
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Quelles sont les obligations de celui qui loue un appartement ?",
+      "lang": "fr",
+      "expected_ids": [
+        8
+      ],
+      "returned_ids": [
+        2,
+        1,
+        4,
+        7,
+        8
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Un fabricant a-t-il le droit de vendre un produit dangereux ?",
+      "lang": "fr",
+      "expected_ids": [
+        22,
+        23
+      ],
+      "returned_ids": [
+        7,
+        18,
+        15,
+        34,
+        23
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2,
+      "ndcg@5": 0.23719771276929622,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Nous avons un litige commercial, pouvons-nous passer par un arbitre plutôt que le tribunal ?",
+      "lang": "fr",
+      "expected_ids": [
+        33,
+        34
+      ],
+      "returned_ids": [
+        34,
+        33,
+        44,
+        5,
+        25
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Mon mari me frappe, quelles aides puis-je obtenir ?",
+      "lang": "fr",
+      "expected_ids": [
+        16,
+        18
+      ],
+      "returned_ids": [
+        42,
+        9,
+        41,
+        2,
+        15
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0,
+      "ndcg@5": 0.0,
+      "category_recall@1": 0.0
+    },
+    {
+      "question": "Quelle peine risque une personne qui a volé un téléphone ?",
+      "lang": "fr",
+      "expected_ids": [
+        38
+      ],
+      "returned_ids": [
+        45,
+        19,
+        21,
+        38,
+        9
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Un commerçant m'a trompé sur la marchandise, que risque-t-il ?",
+      "lang": "fr",
+      "expected_ids": [
+        25,
+        45
+      ],
+      "returned_ids": [
+        25,
+        45,
+        24,
+        38,
+        15
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Quelle est la sanction pour avoir frappé et blessé quelqu'un ?",
+      "lang": "fr",
+      "expected_ids": [
+        37
+      ],
+      "returned_ids": [
+        37,
+        9,
+        36,
+        18,
+        17
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Quelle peine pour un meurtre ?",
+      "lang": "fr",
+      "expected_ids": [
+        36
+      ],
+      "returned_ids": [
+        36,
+        30,
+        9,
+        37,
+        43
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "À quel âge peut-on se marier au Maroc ?",
+      "lang": "fr",
+      "expected_ids": [
+        40
+      ],
+      "returned_ids": [
+        32,
+        28,
+        33,
+        14,
+        31
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0,
+      "ndcg@5": 0.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Comment prendre en charge un enfant abandonné ?",
+      "lang": "fr",
+      "expected_ids": [
+        19,
+        21
+      ],
+      "returned_ids": [
+        20,
+        19,
+        21,
+        31,
+        42
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5,
+      "ndcg@5": 0.6934264036172708,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Après le divorce, qui garde les enfants ?",
+      "lang": "fr",
+      "expected_ids": [
+        42
+      ],
+      "returned_ids": [
+        41,
+        42,
+        20,
+        21,
+        19
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Ma mère est marocaine et mon père n'a pas de nationalité, suis-je marocain ?",
+      "lang": "fr",
+      "expected_ids": [
+        31
+      ],
+      "returned_ids": [
+        31,
+        32,
+        42,
+        28,
+        33
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "J'habite au Maroc depuis six ans, puis-je demander la nationalité ?",
+      "lang": "fr",
+      "expected_ids": [
+        32
+      ],
+      "returned_ids": [
+        32,
+        31,
+        28,
+        33,
+        42
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Un élève qui triche avec son téléphone à l'examen risque-t-il la prison ?",
+      "lang": "fr",
+      "expected_ids": [
+        29
+      ],
+      "returned_ids": [
+        29,
+        38,
+        36,
+        37,
+        30
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "L'école maternelle est-elle obligatoire pour les enfants étrangers vivant au Maroc ?",
+      "lang": "fr",
+      "expected_ids": [
+        28
+      ],
+      "returned_ids": [
+        28,
+        32,
+        33,
+        42,
+        20
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "Les adultes ont-ils aussi droit à la formation ?",
+      "lang": "fr",
+      "expected_ids": [
+        27
+      ],
+      "returned_ids": [
+        27,
+        18,
+        26,
+        15,
+        34
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "هل يمكن لمشغلي أن يطردني لأنني حامل؟",
+      "lang": "ar",
+      "expected_ids": [
+        35
+      ],
+      "returned_ids": [
+        35,
+        11,
+        14,
+        15,
+        38
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "كم يوما من العطلة السنوية المؤدى عنها يحق لي؟",
+      "lang": "ar",
+      "expected_ids": [
+        12
+      ],
+      "returned_ids": [
+        12,
+        40,
+        37,
+        7,
+        32
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "زوجي يعنفني، ما هي الحماية التي يوفرها لي القانون؟",
+      "lang": "ar",
+      "expected_ids": [
+        16,
+        18
+      ],
+      "returned_ids": [
+        43,
+        44,
+        18,
+        16,
+        22
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "ما هي عقوبة السرقة في القانون المغربي؟",
+      "lang": "ar",
+      "expected_ids": [
+        38
+      ],
+      "returned_ids": [
+        43,
+        44,
+        25,
+        32,
+        33
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0,
+      "ndcg@5": 0.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "ما هو السن القانوني للزواج؟",
+      "lang": "ar",
+      "expected_ids": [
+        40
+      ],
+      "returned_ids": [
+        40,
+        39,
+        41,
+        27,
+        32
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "من له الحق في حضانة الأطفال بعد الطلاق؟",
+      "lang": "ar",
+      "expected_ids": [
+        42
+      ],
+      "returned_ids": [
+        44,
+        41,
+        42,
+        21,
+        20
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "category_recall@1": 0.0
+    },
+    {
+      "question": "هل لدي الحق في محاكمة عادلة إذا اتهمت بجريمة؟",
+      "lang": "ar",
+      "expected_ids": [
+        44
+      ],
+      "returned_ids": [
+        44,
+        43,
+        36,
+        29,
+        30
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "ما هي العقوبة على الغش في الامتحان؟",
+      "lang": "ar",
+      "expected_ids": [
+        29,
+        30
+      ],
+      "returned_ids": [
+        29,
+        30,
+        38,
+        25,
+        37
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    },
+    {
+      "question": "اشتريت منزلا، متى تنتقل إلي الملكية؟",
+      "lang": "ar",
+      "expected_ids": [
+        7
+      ],
+      "returned_ids": [
+        7,
+        4,
+        2,
+        8,
+        12
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "category_recall@1": 1.0
+    }
+  ]
+}

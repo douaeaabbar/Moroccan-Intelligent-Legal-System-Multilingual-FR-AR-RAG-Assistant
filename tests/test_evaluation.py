@@ -99,3 +99,18 @@ def test_format_report_has_one_row_per_metric_and_column_per_group():
     for metric in METRICS:
         assert metric in text
     assert "0.500" in text and "1.000" in text
+
+
+# SPEC-hybrid AC5 — evaluate() uses the search function it is given
+def test_evaluate_uses_the_given_search_function():
+    metadata = [{"id": 3, "category": "civil", "article_text": "x"}]
+    queries = [
+        {"question": "q", "lang": "fr", "category": "civil", "expected_ids": {3}}
+    ]
+
+    def fake_search(query, index, metadata, model, top_k):
+        return [metadata[0]]
+
+    report = evaluation.evaluate(queries, None, metadata, None, search=fake_search)
+
+    assert report["overall"]["recall@1"] == 1.0

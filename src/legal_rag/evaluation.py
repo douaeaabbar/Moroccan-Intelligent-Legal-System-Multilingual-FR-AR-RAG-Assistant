@@ -2,6 +2,7 @@
 
 import csv
 import math
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -69,11 +70,17 @@ def _average(rows: list[dict[str, float]]) -> dict[str, float]:
     return {"n": len(rows), **{m: sum(r[m] for r in rows) / len(rows) for m in rows[0]}}
 
 
-def evaluate(queries: list[dict], index: Any, metadata: list[dict], model: Any) -> dict:
-    """Run every question through semantic_search; return mean metrics and per-question details."""
+def evaluate(
+    queries: list[dict],
+    index: Any,
+    metadata: list[dict],
+    model: Any,
+    search: Callable[..., list[dict]] = semantic_search,
+) -> dict:
+    """Run every question through `search`; return mean metrics and per-question details."""
     scored = []
     for q in queries:
-        results = semantic_search(q["question"], index, metadata, model, top_k=5)
+        results = search(q["question"], index, metadata, model, top_k=5)
         scored.append((q, [r["id"] for r in results], score_query(q, results)))
 
     report: dict[str, Any] = {"overall": _average([s for _, _, s in scored])}
